@@ -1,0 +1,554 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXContainerItemProxy section */
+		C67599EC2C86B4AF003B3A7E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C67599CD2C86B4AE003B3A7E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C67599D42C86B4AE003B3A7E;
+			remoteInfo = LeanPal;
+		};
+		C67599F62C86B4AF003B3A7E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C67599CD2C86B4AE003B3A7E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C67599D42C86B4AE003B3A7E;
+			remoteInfo = LeanPal;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		C67599D52C86B4AE003B3A7E /* LeanPal.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LeanPal.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C67599EB2C86B4AF003B3A7E /* LeanPalTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LeanPalTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C67599F52C86B4AF003B3A7E /* LeanPalUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LeanPalUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		C67599D72C86B4AE003B3A7E /* LeanPal */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = LeanPal;
+			sourceTree = "<group>";
+		};
+		C67599EE2C86B4AF003B3A7E /* LeanPalTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = LeanPalTests;
+			sourceTree = "<group>";
+		};
+		C67599F82C86B4AF003B3A7E /* LeanPalUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = LeanPalUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C67599D22C86B4AE003B3A7E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C67599E82C86B4AF003B3A7E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C67599F22C86B4AF003B3A7E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		C67599CC2C86B4AE003B3A7E = {
+			isa = PBXGroup;
+			children = (
+				C67599D72C86B4AE003B3A7E /* LeanPal */,
+				C67599EE2C86B4AF003B3A7E /* LeanPalTests */,
+				C67599F82C86B4AF003B3A7E /* LeanPalUITests */,
+				C67599D62C86B4AE003B3A7E /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C67599D62C86B4AE003B3A7E /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C67599D52C86B4AE003B3A7E /* LeanPal.app */,
+				C67599EB2C86B4AF003B3A7E /* LeanPalTests.xctest */,
+				C67599F52C86B4AF003B3A7E /* LeanPalUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		C67599D42C86B4AE003B3A7E /* LeanPal */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C67599FF2C86B4AF003B3A7E /* Build configuration list for PBXNativeTarget "LeanPal" */;
+			buildPhases = (
+				C67599D12C86B4AE003B3A7E /* Sources */,
+				C67599D22C86B4AE003B3A7E /* Frameworks */,
+				C67599D32C86B4AE003B3A7E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				C67599D72C86B4AE003B3A7E /* LeanPal */,
+			);
+			name = LeanPal;
+			packageProductDependencies = (
+			);
+			productName = LeanPal;
+			productReference = C67599D52C86B4AE003B3A7E /* LeanPal.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C67599EA2C86B4AF003B3A7E /* LeanPalTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C6759A022C86B4AF003B3A7E /* Build configuration list for PBXNativeTarget "LeanPalTests" */;
+			buildPhases = (
+				C67599E72C86B4AF003B3A7E /* Sources */,
+				C67599E82C86B4AF003B3A7E /* Frameworks */,
+				C67599E92C86B4AF003B3A7E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C67599ED2C86B4AF003B3A7E /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				C67599EE2C86B4AF003B3A7E /* LeanPalTests */,
+			);
+			name = LeanPalTests;
+			packageProductDependencies = (
+			);
+			productName = LeanPalTests;
+			productReference = C67599EB2C86B4AF003B3A7E /* LeanPalTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		C67599F42C86B4AF003B3A7E /* LeanPalUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C6759A052C86B4AF003B3A7E /* Build configuration list for PBXNativeTarget "LeanPalUITests" */;
+			buildPhases = (
+				C67599F12C86B4AF003B3A7E /* Sources */,
+				C67599F22C86B4AF003B3A7E /* Frameworks */,
+				C67599F32C86B4AF003B3A7E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C67599F72C86B4AF003B3A7E /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				C67599F82C86B4AF003B3A7E /* LeanPalUITests */,
+			);
+			name = LeanPalUITests;
+			packageProductDependencies = (
+			);
+			productName = LeanPalUITests;
+			productReference = C67599F52C86B4AF003B3A7E /* LeanPalUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C67599CD2C86B4AE003B3A7E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1610;
+				LastUpgradeCheck = 1610;
+				TargetAttributes = {
+					C67599D42C86B4AE003B3A7E = {
+						CreatedOnToolsVersion = 16.1;
+					};
+					C67599EA2C86B4AF003B3A7E = {
+						CreatedOnToolsVersion = 16.1;
+						TestTargetID = C67599D42C86B4AE003B3A7E;
+					};
+					C67599F42C86B4AF003B3A7E = {
+						CreatedOnToolsVersion = 16.1;
+						TestTargetID = C67599D42C86B4AE003B3A7E;
+					};
+				};
+			};
+			buildConfigurationList = C67599D02C86B4AE003B3A7E /* Build configuration list for PBXProject "LeanPal" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = C67599CC2C86B4AE003B3A7E;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = C67599D62C86B4AE003B3A7E /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C67599D42C86B4AE003B3A7E /* LeanPal */,
+				C67599EA2C86B4AF003B3A7E /* LeanPalTests */,
+				C67599F42C86B4AF003B3A7E /* LeanPalUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C67599D32C86B4AE003B3A7E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C67599E92C86B4AF003B3A7E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C67599F32C86B4AF003B3A7E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		C67599D12C86B4AE003B3A7E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C67599E72C86B4AF003B3A7E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C67599F12C86B4AF003B3A7E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		C67599ED2C86B4AF003B3A7E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C67599D42C86B4AE003B3A7E /* LeanPal */;
+			targetProxy = C67599EC2C86B4AF003B3A7E /* PBXContainerItemProxy */;
+		};
+		C67599F72C86B4AF003B3A7E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C67599D42C86B4AE003B3A7E /* LeanPal */;
+			targetProxy = C67599F62C86B4AF003B3A7E /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		C67599FD2C86B4AF003B3A7E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.1;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		C67599FE2C86B4AF003B3A7E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.1;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		C6759A002C86B4AF003B3A7E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = LeanPal/LeanPal.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"LeanPal/Preview Content\"";
+				DEVELOPMENT_TEAM = 5A8HG8D246;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = pomodorozhong.LeanPal;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		C6759A012C86B4AF003B3A7E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = LeanPal/LeanPal.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"LeanPal/Preview Content\"";
+				DEVELOPMENT_TEAM = 5A8HG8D246;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = pomodorozhong.LeanPal;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		C6759A032C86B4AF003B3A7E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 5A8HG8D246;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.1;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = pomodorozhong.LeanPalTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LeanPal.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/LeanPal";
+			};
+			name = Debug;
+		};
+		C6759A042C86B4AF003B3A7E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 5A8HG8D246;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.1;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = pomodorozhong.LeanPalTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LeanPal.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/LeanPal";
+			};
+			name = Release;
+		};
+		C6759A062C86B4AF003B3A7E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 5A8HG8D246;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = pomodorozhong.LeanPalUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TEST_TARGET_NAME = LeanPal;
+			};
+			name = Debug;
+		};
+		C6759A072C86B4AF003B3A7E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 5A8HG8D246;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = pomodorozhong.LeanPalUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TEST_TARGET_NAME = LeanPal;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		C67599D02C86B4AE003B3A7E /* Build configuration list for PBXProject "LeanPal" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C67599FD2C86B4AF003B3A7E /* Debug */,
+				C67599FE2C86B4AF003B3A7E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C67599FF2C86B4AF003B3A7E /* Build configuration list for PBXNativeTarget "LeanPal" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C6759A002C86B4AF003B3A7E /* Debug */,
+				C6759A012C86B4AF003B3A7E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C6759A022C86B4AF003B3A7E /* Build configuration list for PBXNativeTarget "LeanPalTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C6759A032C86B4AF003B3A7E /* Debug */,
+				C6759A042C86B4AF003B3A7E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C6759A052C86B4AF003B3A7E /* Build configuration list for PBXNativeTarget "LeanPalUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C6759A062C86B4AF003B3A7E /* Debug */,
+				C6759A072C86B4AF003B3A7E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = C67599CD2C86B4AE003B3A7E /* Project object */;
+}
