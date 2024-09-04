@@ -80,9 +80,6 @@ struct LeanCanvas: View {
   let costStructureDescription = "List your fixed and variable costs."
   let revenueStreamsDescription = "List your sources of revenue."
 
-  let span = 1
-  let count = 5
-
   var body: some View {
     VStack(spacing: 12) {
       HStack(spacing: 12) {
@@ -93,9 +90,9 @@ struct LeanCanvas: View {
         )
 
         VStack(spacing: 0) {
-          compactCard(order: 4, title: "Solution", description: solutionDescription, text: $solution)
+            CanvasCardCompact(order: 4, title: "Solution", description: solutionDescription, text: $solution)
             .padding(.bottom)
-          compactCard(order: 8, title: "Key Metrics", description: keyMetricsDescription, text: $keyMetrics)
+            CanvasCardCompact(order: 8, title: "Key Metrics", description: keyMetricsDescription, text: $keyMetrics)
         }
 
         comboCard(
@@ -107,9 +104,9 @@ struct LeanCanvas: View {
         )
 
         VStack(spacing: 0) {
-          compactCard(order: 9, title: "Unfair Advantage", description: unfairAdvantageDescription, text: $unfairAdvantage)
+            CanvasCardCompact(order: 9, title: "Unfair Advantage", description: unfairAdvantageDescription, text: $unfairAdvantage)
             .padding(.bottom)
-          compactCard(order: 5, title: "Channels", description: channelsDescription, text: $channels)
+            CanvasCardCompact(order: 5, title: "Channels", description: channelsDescription, text: $channels)
         }
 
         comboCard(
@@ -123,11 +120,11 @@ struct LeanCanvas: View {
       .containerRelativeFrame(.vertical, count: 3, span: 2, spacing: 48.0)
 
       HStack(spacing: 12) {
-        compactCard(
+          CanvasCardCompact(
           order: 7, title: "Cost Structure", description: costStructureDescription,
           text: $costStructure
         )
-        compactCard(
+          CanvasCardCompact(
           order: 6, title: "Revenue Streams", description: revenueStreamsDescription,
           text: $revenueStreams
         )
@@ -244,30 +241,7 @@ extension LeanCanvas {
     forceUpdate.toggle()
   }
 
-  func compactCard(order: Int, title: String, description: String, text: Binding<String>)
-    -> some View
-  {
-    GroupBox {
-      VStack(alignment: .leading) {
-        Text(title)
-          .font(.headline)
-        Text(description)
-          .foregroundColor(.secondary)
-          .lineLimit(nil)
-        TextEditor(text: text)
-          .scrollDisabled(true)
-      }
-      .padding(6)
-    }
-    .frame(minWidth: 200)
-    .overlay(alignment: .topTrailing) {
-      Image(systemName: "\(order).circle.fill")
-        .foregroundStyle(.tint)
-        .font(.title)
-        .padding(6)
-        .frame(width: .infinity, height: .infinity)
-    }
-  }
+
 
   func comboCard(
     order: Int,
