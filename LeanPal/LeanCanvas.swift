@@ -34,7 +34,7 @@ struct CanvasDocument: FileDocument {
 
   init(configuration: ReadConfiguration) throws {
     guard let data = configuration.file.regularFileContents,
-          let string = String(data: data, encoding: .utf8)
+      let string = String(data: data, encoding: .utf8)
     else {
       throw CocoaError(.fileReadCorruptFile)
     }
@@ -84,6 +84,7 @@ struct LeanCanvas: View {
     VStack(spacing: 12) {
       HStack(spacing: 12) {
         CanvasCardCombo(
+          isActivate: isActive(order: 2),
           order: 2,
           title1: "Problem", description1: problemDescription, text1: $problem,
           title2: "Existing Alternatives", description2: existingAlternativesDescription, text2: $existingAlternatives
@@ -91,11 +92,12 @@ struct LeanCanvas: View {
 
         VStack(spacing: 0) {
           CanvasCardCompact(order: 4, title: "Solution", description: solutionDescription, text: $solution)
-            .padding(.bottom)
+          .padding(.bottom)
           CanvasCardCompact(order: 8, title: "Key Metrics", description: keyMetricsDescription, text: $keyMetrics)
         }
 
         CanvasCardCombo(
+          isActivate: isActive(order: 3),
           order: 3,
           title1: "Unique Value Proposition", description1: uniqueValuePropositionDescription,
           text1: $uniqueValueProposition,
@@ -105,11 +107,12 @@ struct LeanCanvas: View {
 
         VStack(spacing: 0) {
           CanvasCardCompact(order: 9, title: "Unfair Advantage", description: unfairAdvantageDescription, text: $unfairAdvantage)
-            .padding(.bottom)
+          .padding(.bottom)
           CanvasCardCompact(order: 5, title: "Channels", description: channelsDescription, text: $channels)
         }
 
         CanvasCardCombo(
+          isActivate: isActive(order: 1),
           order: 1,
           title1: "Customer Segments", description1: customerSegmentsDescription,
           text1: $customerSegments,
@@ -171,6 +174,33 @@ struct LeanCanvas: View {
 }
 
 extension LeanCanvas {
+  func isActive(order: Int) -> Bool {
+    var activate: Int
+    if customerSegments == "" || earlyAdopters == "" {
+      activate = 1
+    } else if problem == "" || existingAlternatives == "" {
+      activate = 2
+    } else if uniqueValueProposition == "" || highLevelConcept == "" {
+      activate = 3
+    } else if solution == "" {
+      activate = 4
+    } else if channels == "" {
+      activate = 5
+    } else if revenueStreams == "" {
+      activate = 6
+    } else if costStructure == "" {
+      activate = 7
+    } else if keyMetrics == "" {
+      activate = 8
+    } else if unfairAdvantage == "" {
+      activate = 9
+    } else {
+      activate = -1
+    }
+
+    return activate == order
+  }
+
   func exportCanvas() {
     let canvasData = [
       "Problem": problem,
