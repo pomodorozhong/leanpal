@@ -34,7 +34,7 @@ struct CanvasDocument: FileDocument {
 
   init(configuration: ReadConfiguration) throws {
     guard let data = configuration.file.regularFileContents,
-      let string = String(data: data, encoding: .utf8)
+          let string = String(data: data, encoding: .utf8)
     else {
       throw CocoaError(.fileReadCorruptFile)
     }
@@ -87,19 +87,19 @@ struct LeanCanvas: View {
     VStack(spacing: 12) {
       HStack(spacing: 12) {
         comboCard(
+          order: 2,
           title1: "Problem", description1: problemDescription, text1: $problem,
-          title2: "Existing Alternatives", description2: existingAlternativesDescription,
-          text2: $existingAlternatives
+          title2: "Existing Alternatives", description2: existingAlternativesDescription, text2: $existingAlternatives
         )
 
         VStack(spacing: 0) {
-          compactCard(title: "Solution", description: solutionDescription, text: $solution)
-
+          compactCard(order: 4, title: "Solution", description: solutionDescription, text: $solution)
             .padding(.bottom)
-          compactCard(title: "Key Metrics", description: keyMetricsDescription, text: $keyMetrics)
+          compactCard(order: 8, title: "Key Metrics", description: keyMetricsDescription, text: $keyMetrics)
         }
 
         comboCard(
+          order: 3,
           title1: "Unique Value Proposition", description1: uniqueValuePropositionDescription,
           text1: $uniqueValueProposition,
           title2: "High Level Concept", description2: highLevelConceptDescription,
@@ -107,15 +107,13 @@ struct LeanCanvas: View {
         )
 
         VStack(spacing: 0) {
-          compactCard(
-            title: "Unfair Advantage", description: unfairAdvantageDescription,
-            text: $unfairAdvantage
-          )
-          .padding(.bottom)
-          compactCard(title: "Channels", description: channelsDescription, text: $channels)
+          compactCard(order: 9, title: "Unfair Advantage", description: unfairAdvantageDescription, text: $unfairAdvantage)
+            .padding(.bottom)
+          compactCard(order: 5, title: "Channels", description: channelsDescription, text: $channels)
         }
 
         comboCard(
+          order: 1,
           title1: "Customer Segments", description1: customerSegmentsDescription,
           text1: $customerSegments,
           title2: "Early Adopters", description2: earlyAdoptersDescription,
@@ -126,10 +124,12 @@ struct LeanCanvas: View {
 
       HStack(spacing: 12) {
         compactCard(
-          title: "Cost Structure", description: costStructureDescription, text: $costStructure
+          order: 7, title: "Cost Structure", description: costStructureDescription,
+          text: $costStructure
         )
         compactCard(
-          title: "Revenue Streams", description: revenueStreamsDescription, text: $revenueStreams
+          order: 6, title: "Revenue Streams", description: revenueStreamsDescription,
+          text: $revenueStreams
         )
       }
       .containerRelativeFrame(
@@ -244,7 +244,9 @@ extension LeanCanvas {
     forceUpdate.toggle()
   }
 
-  func compactCard(title: String, description: String, text: Binding<String>) -> some View {
+  func compactCard(order: Int, title: String, description: String, text: Binding<String>)
+    -> some View
+  {
     GroupBox {
       VStack(alignment: .leading) {
         Text(title)
@@ -258,9 +260,17 @@ extension LeanCanvas {
       .padding(6)
     }
     .frame(minWidth: 200)
+    .overlay(alignment: .topTrailing) {
+      Image(systemName: "\(order).circle.fill")
+        .foregroundStyle(.tint)
+        .font(.title)
+        .padding(6)
+        .frame(width: .infinity, height: .infinity)
+    }
   }
 
   func comboCard(
+    order: Int,
     title1: String, description1: String, text1: Binding<String>,
     title2: String, description2: String, text2: Binding<String>
   ) -> some View {
@@ -291,6 +301,13 @@ extension LeanCanvas {
       .padding(6)
     }
     .frame(minWidth: 200)
+    .overlay(alignment: .topTrailing) {
+      Image(systemName: "\(order).circle.fill")
+        .foregroundStyle(.tint)
+        .font(.title)
+        .padding(6)
+        .frame(width: .infinity, height: .infinity)
+    }
   }
 }
 
