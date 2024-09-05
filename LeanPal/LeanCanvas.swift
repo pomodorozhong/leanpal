@@ -34,7 +34,7 @@ struct CanvasDocument: FileDocument {
 
   init(configuration: ReadConfiguration) throws {
     guard let data = configuration.file.regularFileContents,
-      let string = String(data: data, encoding: .utf8)
+          let string = String(data: data, encoding: .utf8)
     else {
       throw CocoaError(.fileReadCorruptFile)
     }
@@ -87,13 +87,20 @@ struct LeanCanvas: View {
           isActivate: isActive(order: 2),
           order: 2,
           title1: "Problem", description1: problemDescription, text1: $problem,
-          title2: "Existing Alternatives", description2: existingAlternativesDescription, text2: $existingAlternatives
+          title2: "Existing Alternatives", description2: existingAlternativesDescription,
+          text2: $existingAlternatives
         )
 
         VStack(spacing: 0) {
-          CanvasCardCompact(order: 4, title: "Solution", description: solutionDescription, text: $solution)
+          CanvasCardCompact(
+            isActivate: isActive(order: 4), order: 4, title: "Solution",
+            description: solutionDescription, text: $solution
+          )
           .padding(.bottom)
-          CanvasCardCompact(order: 8, title: "Key Metrics", description: keyMetricsDescription, text: $keyMetrics)
+          CanvasCardCompact(
+            isActivate: isActive(order: 8), order: 8, title: "Key Metrics",
+            description: keyMetricsDescription, text: $keyMetrics
+          )
         }
 
         CanvasCardCombo(
@@ -106,9 +113,15 @@ struct LeanCanvas: View {
         )
 
         VStack(spacing: 0) {
-          CanvasCardCompact(order: 9, title: "Unfair Advantage", description: unfairAdvantageDescription, text: $unfairAdvantage)
+          CanvasCardCompact(
+            isActivate: isActive(order: 9), order: 9, title: "Unfair Advantage",
+            description: unfairAdvantageDescription, text: $unfairAdvantage
+          )
           .padding(.bottom)
-          CanvasCardCompact(order: 5, title: "Channels", description: channelsDescription, text: $channels)
+          CanvasCardCompact(
+            isActivate: isActive(order: 5), order: 5, title: "Channels",
+            description: channelsDescription, text: $channels
+          )
         }
 
         CanvasCardCombo(
@@ -124,11 +137,13 @@ struct LeanCanvas: View {
 
       HStack(spacing: 12) {
         CanvasCardCompact(
-          order: 7, title: "Cost Structure", description: costStructureDescription,
+          isActivate: isActive(order: 7), order: 7, title: "Cost Structure",
+          description: costStructureDescription,
           text: $costStructure
         )
         CanvasCardCompact(
-          order: 6, title: "Revenue Streams", description: revenueStreamsDescription,
+          isActivate: isActive(order: 6), order: 6, title: "Revenue Streams",
+          description: revenueStreamsDescription,
           text: $revenueStreams
         )
       }
