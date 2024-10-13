@@ -245,45 +245,54 @@ extension LeanCanvas {
   }
 
   func importCanvas(url: URL) {
-    guard let data = try? Data(contentsOf: url) else { return }
+    if url.startAccessingSecurityScopedResource() {
+      guard let data = try? Data(contentsOf: url) else {
+        print("Failed to read Data from file")
+        print("URL: \(url)")
 
-    // First, try to decode as CanvasData
-    if let canvasData = try? JSONDecoder().decode(CanvasData.self, from: data) {
-      // If successful, update the state
-      problem = canvasData.problem
-      existingAlternatives = canvasData.existingAlternatives
-      solution = canvasData.solution
-      uniqueValueProposition = canvasData.uniqueValueProposition
-      unfairAdvantage = canvasData.unfairAdvantage
-      customerSegments = canvasData.customerSegments
-      earlyAdopters = canvasData.earlyAdopters
-      keyMetrics = canvasData.keyMetrics
-      highLevelConcept = canvasData.highLevelConcept
-      channels = canvasData.channels
-      costStructure = canvasData.costStructure
-      revenueStreams = canvasData.revenueStreams
-    } else {
-      // If CanvasData decoding fails, try decoding as Dictionary
-      if let jsonDict = try? JSONDecoder().decode([String: String].self, from: data) {
-        problem = jsonDict["Problem"] ?? ""
-        existingAlternatives = jsonDict["Existing Alternatives"] ?? ""
-        solution = jsonDict["Solution"] ?? ""
-        uniqueValueProposition = jsonDict["Unique Value Proposition"] ?? ""
-        unfairAdvantage = jsonDict["Unfair Advantage"] ?? ""
-        customerSegments = jsonDict["Customer Segments"] ?? ""
-        earlyAdopters = jsonDict["Early Adopters"] ?? ""
-        keyMetrics = jsonDict["Key Metrics"] ?? ""
-        highLevelConcept = jsonDict["High Level Concept"] ?? ""
-        channels = jsonDict["Channels"] ?? ""
-        costStructure = jsonDict["Cost Structure"] ?? ""
-        revenueStreams = jsonDict["Revenue Streams"] ?? ""
-      } else {
-        print("Failed to decode JSON data")
+        url.stopAccessingSecurityScopedResource()
         return
       }
-    }
 
-    forceUpdate.toggle()
+      // First, try to decode as CanvasData
+      if let canvasData = try? JSONDecoder().decode(CanvasData.self, from: data) {
+        // If successful, update the state
+        problem = canvasData.problem
+        existingAlternatives = canvasData.existingAlternatives
+        solution = canvasData.solution
+        uniqueValueProposition = canvasData.uniqueValueProposition
+        unfairAdvantage = canvasData.unfairAdvantage
+        customerSegments = canvasData.customerSegments
+        earlyAdopters = canvasData.earlyAdopters
+        keyMetrics = canvasData.keyMetrics
+        highLevelConcept = canvasData.highLevelConcept
+        channels = canvasData.channels
+        costStructure = canvasData.costStructure
+        revenueStreams = canvasData.revenueStreams
+      } else {
+        // If CanvasData decoding fails, try decoding as Dictionary
+        if let jsonDict = try? JSONDecoder().decode([String: String].self, from: data) {
+          problem = jsonDict["Problem"] ?? ""
+          existingAlternatives = jsonDict["Existing Alternatives"] ?? ""
+          solution = jsonDict["Solution"] ?? ""
+          uniqueValueProposition = jsonDict["Unique Value Proposition"] ?? ""
+          unfairAdvantage = jsonDict["Unfair Advantage"] ?? ""
+          customerSegments = jsonDict["Customer Segments"] ?? ""
+          earlyAdopters = jsonDict["Early Adopters"] ?? ""
+          keyMetrics = jsonDict["Key Metrics"] ?? ""
+          highLevelConcept = jsonDict["High Level Concept"] ?? ""
+          channels = jsonDict["Channels"] ?? ""
+          costStructure = jsonDict["Cost Structure"] ?? ""
+          revenueStreams = jsonDict["Revenue Streams"] ?? ""
+        } else {
+          print("Failed to decode JSON data")
+          return
+        }
+      }
+
+      forceUpdate.toggle()
+    }
+    url.stopAccessingSecurityScopedResource()
   }
 }
 
