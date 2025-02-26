@@ -52,18 +52,19 @@ struct LeanCanvas: View {
   @Environment(\.dismiss) private var dismiss
   let item: Item
   
-  @State private var problem = ""
-  @State private var existingAlternatives = ""
-  @State private var solution = ""
-  @State private var uniqueValueProposition = ""
-  @State private var unfairAdvantage = ""
-  @State private var customerSegments = ""
-  @State private var earlyAdopters = ""
-  @State private var keyMetrics = ""
-  @State private var highLevelConcept = ""
-  @State private var channels = ""
-  @State private var costStructure = ""
-  @State private var revenueStreams = ""
+  @State private var title: String = ""
+  @State private var problem: String = ""
+  @State private var existingAlternatives: String = ""
+  @State private var solution: String = ""
+  @State private var uniqueValueProposition: String = ""
+  @State private var unfairAdvantage: String = ""
+  @State private var customerSegments: String = ""
+  @State private var earlyAdopters: String = ""
+  @State private var keyMetrics: String = ""
+  @State private var highLevelConcept: String = ""
+  @State private var channels: String = ""
+  @State private var costStructure: String = ""
+  @State private var revenueStreams: String = ""
 
   @State private var forceUpdate = false
   @State private var showingExporter = false
@@ -86,6 +87,11 @@ struct LeanCanvas: View {
 
   var body: some View {
     VStack(spacing: 12) {
+      TextField("Canvas Title", text: $title)
+        .font(.title)
+        .padding(.horizontal)
+        .onChange(of: title) { saveData() }
+      
       HStack(spacing: 12) {
         CanvasCardCombo(
           isActivate: isActive(order: 2),
@@ -157,6 +163,22 @@ struct LeanCanvas: View {
     }
     .padding()
     .frame(minHeight: 550)
+    .onAppear {
+      // Load data from CoreData
+      title = item.title ?? "Untitled Canvas"
+      problem = item.problem ?? ""
+      existingAlternatives = item.existingAlternatives ?? ""
+      solution = item.solution ?? ""
+      uniqueValueProposition = item.uniqueValueProposition ?? ""
+      unfairAdvantage = item.unfairAdvantage ?? ""
+      customerSegments = item.customerSegments ?? ""
+      earlyAdopters = item.earlyAdopters ?? ""
+      keyMetrics = item.keyMetrics ?? ""
+      highLevelConcept = item.highLevelConcept ?? ""
+      channels = item.channels ?? ""
+      costStructure = item.costStructure ?? ""
+      revenueStreams = item.revenueStreams ?? ""
+    }
     .toolbar {
       Button(action: {
         showingImporter.toggle()
@@ -207,6 +229,29 @@ struct LeanCanvas: View {
         let nsError = error as NSError
         print("Unresolved error \(nsError), \(nsError.userInfo)")
       }
+    }
+  }
+
+  private func saveData() {
+    item.title = title
+    item.problem = problem
+    item.existingAlternatives = existingAlternatives
+    item.solution = solution
+    item.uniqueValueProposition = uniqueValueProposition
+    item.unfairAdvantage = unfairAdvantage
+    item.customerSegments = customerSegments
+    item.earlyAdopters = earlyAdopters
+    item.keyMetrics = keyMetrics
+    item.highLevelConcept = highLevelConcept
+    item.channels = channels
+    item.costStructure = costStructure
+    item.revenueStreams = revenueStreams
+
+    do {
+      try viewContext.save()
+    } catch {
+      let nsError = error as NSError
+      print("Unresolved error \(nsError), \(nsError.userInfo)")
     }
   }
 }

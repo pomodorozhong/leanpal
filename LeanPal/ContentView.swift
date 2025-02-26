@@ -23,7 +23,13 @@ struct ContentView: View {
           NavigationLink {
             LeanCanvas(item: item)
           } label: {
-            Text(item.timestamp!, formatter: itemFormatter)
+            VStack(alignment: .leading) {
+              Text(item.title ?? "Untitled Canvas")
+                .font(.headline)
+              Text(item.timestamp!, formatter: itemFormatter)
+                .font(.caption)
+                .foregroundColor(.secondary)
+            }
           }
         }
         .onDelete(perform: deleteItems)
@@ -45,6 +51,20 @@ struct ContentView: View {
     withAnimation {
       let newItem = Item(context: viewContext)
       newItem.timestamp = Date()
+      newItem.title = "New Canvas"
+      // Initialize empty canvas data
+      newItem.problem = ""
+      newItem.existingAlternatives = ""
+      newItem.solution = ""
+      newItem.uniqueValueProposition = ""
+      newItem.unfairAdvantage = ""
+      newItem.customerSegments = ""
+      newItem.earlyAdopters = ""
+      newItem.keyMetrics = ""
+      newItem.highLevelConcept = ""
+      newItem.channels = ""
+      newItem.costStructure = ""
+      newItem.revenueStreams = ""
 
       do {
         try viewContext.save()
