@@ -21,7 +21,7 @@ struct ContentView: View {
       List {
         ForEach(items) { item in
           NavigationLink {
-            LeanCanvas()
+            LeanCanvas(item: item)
           } label: {
             Text(item.timestamp!, formatter: itemFormatter)
           }

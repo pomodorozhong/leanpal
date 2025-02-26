@@ -48,6 +48,10 @@ struct CanvasDocument: FileDocument {
 }
 
 struct LeanCanvas: View {
+  @Environment(\.managedObjectContext) private var viewContext
+  @Environment(\.dismiss) private var dismiss
+  let item: Item
+  
   @State private var problem = ""
   @State private var existingAlternatives = ""
   @State private var solution = ""
@@ -166,6 +170,11 @@ struct LeanCanvas: View {
         Image(systemName: "square.and.arrow.up")
         Text("Export")
       }
+      
+      Button(role: .destructive, action: deleteItem) {
+        Image(systemName: "trash")
+        Text("Delete")
+      }
     }
     .fileExporter(isPresented: $showingExporter, document: document, contentType: .json) {
       result in
@@ -183,6 +192,20 @@ struct LeanCanvas: View {
         importCanvas(url: url)
       case let .failure(error):
         print(error.localizedDescription)
+      }
+    }
+  }
+  
+  private func deleteItem() {
+    withAnimation {
+      viewContext.delete(item)
+      
+      do {
+        try viewContext.save()
+        dismiss()
+      } catch {
+        let nsError = error as NSError
+        print("Unresolved error \(nsError), \(nsError.userInfo)")
       }
     }
   }
@@ -297,5 +320,5 @@ extension LeanCanvas {
 }
 
 #Preview {
-  LeanCanvas()
+  LeanCanvas(item: Item())
 }
