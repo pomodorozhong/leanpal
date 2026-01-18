@@ -77,7 +77,7 @@ struct LeanCanvas: View {
   let uniqueValuePropositionDescription =
     "Single, clear, compelling message that states why you are different and worth paying attention."
   let unfairAdvantageDescription = "Something that cannot easily be bought or copied."
-  let customerSegmentsDescription = "List your target and users."
+  let customerSegmentsDescription = "List your target customers and users."
   let earlyAdoptersDescription = "List the characteristics of your ideal customers."
   let keyMetricsDescription = "List the key numbers that tell you how your business is doing."
   let highLevelConceptDescription = "List your X for Y analagy (e.g. YouTube = Flickr for videos)"
@@ -87,10 +87,14 @@ struct LeanCanvas: View {
 
   var body: some View {
     VStack(spacing: 12) {
-      TextField("Canvas Title", text: $title)
-        .font(.title)
-        .padding(.horizontal)
-        .onChange(of: title) { saveData() }
+//      TextEditor(text: $title)
+//        .font(.title)
+//        .frame(height: 40)  // Limit height to approximate single line
+//        .onChange(of: title) { saveData() }
+//        .scrollDisabled(true)  // Prevent scrolling
+//        .lineLimit(1)  // Limit to single line
+//        .padding(.horizontal)
+//        .padding(.top)  // Add top padding to maintain spacing
       
       HStack(spacing: 12) {
         CanvasCardCombo(
@@ -143,7 +147,7 @@ struct LeanCanvas: View {
           text2: $earlyAdopters
         )
       }
-      .containerRelativeFrame(.vertical, count: 3, span: 2, spacing: 48.0)
+      .containerRelativeFrame(.vertical, count: 3, span: 2, spacing: 36.0)
 
       HStack(spacing: 12) {
         CanvasCardCompact(
@@ -158,7 +162,7 @@ struct LeanCanvas: View {
         )
       }
       .containerRelativeFrame(
-        .vertical, count: 3, span: 1, spacing: 48.0
+        .vertical, count: 3, span: 1, spacing: 36.0
       )
     }
     .padding()
