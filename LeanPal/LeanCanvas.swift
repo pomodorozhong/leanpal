@@ -70,6 +70,7 @@ struct LeanCanvas: View {
   @State private var showingExporter = false
   @State private var showingImporter = false
   @State private var document: CanvasDocument?
+  @State private var isLoading = false
 
   let problemDescription = "List your top 1-3 problems."
   let existingAlternativesDescription = "List how these problems are solved today."
@@ -167,22 +168,26 @@ struct LeanCanvas: View {
     }
     .padding()
     .frame(minHeight: 550)
+    .id(item.objectID) // Force SwiftUI to create a new view instance for each item
     .onAppear {
-      // Load data from CoreData
-      title = item.title ?? "Untitled Canvas"
-      problem = item.problem ?? ""
-      existingAlternatives = item.existingAlternatives ?? ""
-      solution = item.solution ?? ""
-      uniqueValueProposition = item.uniqueValueProposition ?? ""
-      unfairAdvantage = item.unfairAdvantage ?? ""
-      customerSegments = item.customerSegments ?? ""
-      earlyAdopters = item.earlyAdopters ?? ""
-      keyMetrics = item.keyMetrics ?? ""
-      highLevelConcept = item.highLevelConcept ?? ""
-      channels = item.channels ?? ""
-      costStructure = item.costStructure ?? ""
-      revenueStreams = item.revenueStreams ?? ""
+      loadData()
     }
+    .onChange(of: item.objectID) { _ in
+      loadData()
+    }
+    .onChange(of: title) { _ in if !isLoading { saveData() } }
+    .onChange(of: problem) { _ in if !isLoading { saveData() } }
+    .onChange(of: existingAlternatives) { _ in if !isLoading { saveData() } }
+    .onChange(of: solution) { _ in if !isLoading { saveData() } }
+    .onChange(of: uniqueValueProposition) { _ in if !isLoading { saveData() } }
+    .onChange(of: unfairAdvantage) { _ in if !isLoading { saveData() } }
+    .onChange(of: customerSegments) { _ in if !isLoading { saveData() } }
+    .onChange(of: earlyAdopters) { _ in if !isLoading { saveData() } }
+    .onChange(of: keyMetrics) { _ in if !isLoading { saveData() } }
+    .onChange(of: highLevelConcept) { _ in if !isLoading { saveData() } }
+    .onChange(of: channels) { _ in if !isLoading { saveData() } }
+    .onChange(of: costStructure) { _ in if !isLoading { saveData() } }
+    .onChange(of: revenueStreams) { _ in if !isLoading { saveData() } }
     .toolbar {
       Button(action: {
         showingImporter.toggle()
@@ -236,6 +241,28 @@ struct LeanCanvas: View {
     }
   }
 
+  private func loadData() {
+    isLoading = true
+    // Load data from CoreData
+    title = item.title ?? "Untitled Canvas"
+    problem = item.problem ?? ""
+    existingAlternatives = item.existingAlternatives ?? ""
+    solution = item.solution ?? ""
+    uniqueValueProposition = item.uniqueValueProposition ?? ""
+    unfairAdvantage = item.unfairAdvantage ?? ""
+    customerSegments = item.customerSegments ?? ""
+    earlyAdopters = item.earlyAdopters ?? ""
+    keyMetrics = item.keyMetrics ?? ""
+    highLevelConcept = item.highLevelConcept ?? ""
+    channels = item.channels ?? ""
+    costStructure = item.costStructure ?? ""
+    revenueStreams = item.revenueStreams ?? ""
+    // Reset loading flag after state updates are processed
+    Task { @MainActor in
+      isLoading = false
+    }
+  }
+  
   private func saveData() {
     item.title = title
     item.problem = problem
@@ -363,6 +390,7 @@ extension LeanCanvas {
       }
 
       forceUpdate.toggle()
+      saveData() // Save imported data to Core Data
     }
     url.stopAccessingSecurityScopedResource()
   }
