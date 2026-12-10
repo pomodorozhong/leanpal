@@ -48,25 +48,8 @@ struct ContentView: View {
 
   private func addItem() {
     withAnimation {
-      let newItem = Item(context: viewContext)
-      newItem.timestamp = Date()
-      newItem.title = "New Canvas"
-      // Initialize empty canvas data
-      newItem.problem = ""
-      newItem.existingAlternatives = ""
-      newItem.solution = ""
-      newItem.uniqueValueProposition = ""
-      newItem.unfairAdvantage = ""
-      newItem.customerSegments = ""
-      newItem.earlyAdopters = ""
-      newItem.keyMetrics = ""
-      newItem.highLevelConcept = ""
-      newItem.channels = ""
-      newItem.costStructure = ""
-      newItem.revenueStreams = ""
-
       do {
-        try viewContext.save()
+        selectedItem = try CanvasStore.addCanvas(in: viewContext)
       } catch {
         // Replace this implementation with code to handle the error appropriately.
         // fatalError() causes the application to generate a crash log and terminate. You should not use this function in a shipping application, although it may be useful during development.

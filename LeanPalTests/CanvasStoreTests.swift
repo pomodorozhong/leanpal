@@ -89,3 +89,20 @@ struct CanvasDeletionTests {
     #expect(fields.apply(to: item) == false)
   }
 }
+
+@MainActor
+struct CanvasCreationTests {
+  @Test func addCanvasSavesAnEmptyCanvasNamedNewCanvas() throws {
+    let context = makeInMemoryContext()
+    let now = Date(timeIntervalSince1970: 1_000)
+
+    let item = try CanvasStore.addCanvas(in: context, now: now)
+
+    #expect(!context.hasChanges)
+    #expect(item.timestamp == now)
+    var expected = CanvasFields()
+    expected.title = CanvasStore.newCanvasTitle
+    #expect(CanvasFields(item: item) == expected)
+    #expect(try context.count(for: Item.fetchRequest()) == 1)
+  }
+}

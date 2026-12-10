@@ -7,6 +7,27 @@ import CoreData
 
 /// Canvas operations on a managed object context, kept out of the views so they can be unit tested.
 enum CanvasStore {
+  /// The title a new canvas starts with.
+  static let newCanvasTitle = "New Canvas"
+
+  /// Creates an empty canvas and saves it. If the save fails, the new canvas is
+  /// rolled back and the error is rethrown.
+  @discardableResult
+  static func addCanvas(in context: NSManagedObjectContext, now: Date = Date()) throws -> Item {
+    let item = Item(context: context)
+    item.timestamp = now
+    var fields = CanvasFields()
+    fields.title = newCanvasTitle
+    fields.apply(to: item)
+    do {
+      try context.save()
+    } catch {
+      context.rollback()
+      throw error
+    }
+    return item
+  }
+
   /// Deletes `items` and saves. If the save fails, the deletion is rolled back and the error is rethrown.
   static func delete(_ items: [Item], in context: NSManagedObjectContext) throws {
     items.forEach(context.delete)
