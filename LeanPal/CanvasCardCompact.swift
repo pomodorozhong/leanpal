@@ -39,13 +39,12 @@ struct CanvasCardCompact: View {
         .foregroundStyle(.tint)
         .font(.title)
         .padding(6)
-        .frame(width: .infinity, height: .infinity)
         .scaleEffect(isAnimating ? 1.1 : 0.95)
     }
     .animation(
       Animation.smooth(duration: 1).repeatForever(autoreverses: true), value: isAnimating
     )
-    .onChange(of: isActivate) { newValue in
+    .onChange(of: isActivate) { _, newValue in
       isAnimating = newValue
     }
     .onAppear {
