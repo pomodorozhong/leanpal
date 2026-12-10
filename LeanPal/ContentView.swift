@@ -16,7 +16,11 @@ struct ContentView: View {
     animation: .default)
   private var items: FetchedResults<Item>
 
+  /// Set when the saved canvases couldn't be opened; shown once at launch.
+  var storeLoadError: Error?
+
   @State private var selectedItem: Item?
+  @State private var errorAlert: ErrorAlert?
 
   var body: some View {
     NavigationSplitView {
@@ -50,6 +54,15 @@ struct ContentView: View {
         Text("Select an item")
       }
     }
+    .errorAlert($errorAlert)
+    .onAppear {
+      if let storeLoadError {
+        errorAlert = ErrorAlert(
+          title: "Couldn't open your saved canvases",
+          message: "Changes you make now won't be kept after you quit LeanPal. "
+            + storeLoadError.localizedDescription)
+      }
+    }
   }
 
   private func addItem() {
@@ -57,10 +70,7 @@ struct ContentView: View {
       do {
         selectedItem = try CanvasStore.addCanvas(in: viewContext)
       } catch {
-        // Replace this implementation with code to handle the error appropriately.
-        // fatalError() causes the application to generate a crash log and terminate. You should not use this function in a shipping application, although it may be useful during development.
-        let nsError = error as NSError
-        fatalError("Unresolved error \(nsError), \(nsError.userInfo)")
+        errorAlert = ErrorAlert(title: "Couldn't add a canvas", error: error)
       }
     }
   }
@@ -82,8 +92,9 @@ struct ContentView: View {
       } catch {
         // The deletion was rolled back, so the canvases are still there.
         selectedItem = previousSelection
-        let nsError = error as NSError
-        print("Unresolved error \(nsError), \(nsError.userInfo)")
+        errorAlert = ErrorAlert(
+          title: canvases.count == 1 ? "Couldn't delete the canvas" : "Couldn't delete the canvases",
+          error: error)
       }
     }
   }
@@ -97,9 +108,11 @@ private struct CanvasRow: View {
     VStack(alignment: .leading) {
       Text(item.displayTitle)
         .font(.headline)
-      Text(item.timestamp!, formatter: itemFormatter)
-        .font(.caption)
-        .foregroundColor(.secondary)
+      if let timestamp = item.timestamp {
+        Text(timestamp, formatter: itemFormatter)
+          .font(.caption)
+          .foregroundColor(.secondary)
+      }
     }
   }
 }

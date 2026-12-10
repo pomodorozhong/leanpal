@@ -7,6 +7,7 @@
 
 import SwiftUI
 import UniformTypeIdentifiers
+import os
 
 /// The exported JSON file, handed to `fileExporter`.
 struct CanvasDocument: FileDocument {
@@ -43,6 +44,8 @@ struct LeanCanvas: View {
   /// A file read by Import that would replace sections with content, waiting for confirmation.
   @State private var pendingImport: CanvasJSON.ImportedCanvas?
   @State private var errorAlert: ErrorAlert?
+  /// Autosave runs on every keystroke, so only its first failure is shown; later ones are logged.
+  @State private var hasReportedSaveFailure = false
 
   init(item: Item, onDelete: @escaping () -> Void = {}) {
     self.item = item
@@ -214,8 +217,12 @@ struct LeanCanvas: View {
     do {
       try viewContext.save()
     } catch {
-      let nsError = error as NSError
-      print("Unresolved error \(nsError), \(nsError.userInfo)")
+      // The edits stay in the context and in `fields`, so the next change retries the save.
+      Logger.persistence.error("Couldn't save the canvas: \(error)")
+      if !hasReportedSaveFailure {
+        hasReportedSaveFailure = true
+        errorAlert = ErrorAlert(title: "Couldn't save your changes", error: error)
+      }
     }
   }
 }

@@ -13,7 +13,7 @@ struct LeanPalApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ContentView(storeLoadError: persistenceController.loadError)
                 .environment(\.managedObjectContext, persistenceController.container.viewContext)
         }
     }

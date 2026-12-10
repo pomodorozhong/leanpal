@@ -6,6 +6,7 @@
 //
 
 import CoreData
+import os
 
 struct PersistenceController {
     static let shared = PersistenceController()
@@ -21,10 +22,7 @@ struct PersistenceController {
         do {
             try viewContext.save()
         } catch {
-            // Replace this implementation with code to handle the error appropriately.
-            // fatalError() causes the application to generate a crash log and terminate. You should not use this function in a shipping application, although it may be useful during development.
-            let nsError = error as NSError
-            fatalError("Unresolved error \(nsError), \(nsError.userInfo)")
+            Logger.persistence.error("Couldn't save the preview canvases: \(error)")
         }
         return result
     }()
@@ -36,27 +34,51 @@ struct PersistenceController {
 
     let container: NSPersistentContainer
 
-    init(inMemory: Bool = false) {
+    /// Why the saved canvases couldn't be opened, or nil when they opened normally.
+    /// When this is set, the container runs on an empty in-memory store instead,
+    /// so the app still works but nothing is saved after it quits.
+    let loadError: Error?
+
+    /// - Parameters:
+    ///   - inMemory: Use a throwaway store, for previews and tests.
+    ///   - storeURL: Where the store lives. Nil means Core Data's default location.
+    init(inMemory: Bool = false, storeURL: URL? = nil) {
         container = NSPersistentContainer(name: "LeanPal", managedObjectModel: Self.model)
         if inMemory {
-            container.persistentStoreDescriptions.first!.url = URL(fileURLWithPath: "/dev/null")
+            container.persistentStoreDescriptions = [Self.inMemoryStore]
+        } else if let storeURL {
+            container.persistentStoreDescriptions = [NSPersistentStoreDescription(url: storeURL)]
         }
-        container.loadPersistentStores(completionHandler: { (storeDescription, error) in
-            if let error = error as NSError? {
-                // Replace this implementation with code to handle the error appropriately.
-                // fatalError() causes the application to generate a crash log and terminate. You should not use this function in a shipping application, although it may be useful during development.
 
-                /*
-                 Typical reasons for an error here include:
-                 * The parent directory does not exist, cannot be created, or disallows writing.
-                 * The persistent store is not accessible, due to permissions or data protection when the device is locked.
-                 * The device is out of space.
-                 * The store could not be migrated to the current model version.
-                 Check the error message to determine what the actual problem was.
-                 */
-                fatalError("Unresolved error \(error), \(error.userInfo)")
+        var loadError: Error?
+        container.loadPersistentStores { description, error in
+            if let error {
+                Logger.persistence.error(
+                    "Couldn't load the store at \(description.url?.path ?? "?", privacy: .public): \(error)")
+                loadError = error
             }
-        })
+        }
+        if loadError != nil, !inMemory {
+            // Typical reasons: no permission to write the folder, a full disk, or a
+            // store that can't be migrated to the current model. Keep the app usable
+            // on an empty in-memory store and tell the user, instead of crashing.
+            container.persistentStoreDescriptions = [Self.inMemoryStore]
+            container.loadPersistentStores { _, error in
+                if let error {
+                    Logger.persistence.error("Couldn't load the in-memory fallback store either: \(error)")
+                }
+            }
+        }
+        self.loadError = loadError
         container.viewContext.automaticallyMergesChangesFromParent = true
     }
+
+    private static var inMemoryStore: NSPersistentStoreDescription {
+        NSPersistentStoreDescription(url: URL(fileURLWithPath: "/dev/null"))
+    }
+}
+
+extension Logger {
+    static let persistence = Logger(
+        subsystem: Bundle.main.bundleIdentifier ?? "LeanPal", category: "persistence")
 }

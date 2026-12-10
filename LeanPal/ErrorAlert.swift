@@ -10,6 +10,11 @@ struct ErrorAlert: Equatable {
   var title: String
   var message: String
 
+  init(title: String, message: String) {
+    self.title = title
+    self.message = message
+  }
+
   init(title: String, error: Error) {
     self.title = title
     message = error.localizedDescription
