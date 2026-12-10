@@ -1,0 +1,65 @@
+//
+//  CanvasFields.swift
+//  LeanPal
+//
+
+import Foundation
+
+/// A value copy of one canvas: its title and its 12 section fields.
+///
+/// `LeanCanvas` edits this value and writes it back to the `Item` when it changes.
+struct CanvasFields: Equatable {
+  var title = ""
+  var problem = ""
+  var existingAlternatives = ""
+  var solution = ""
+  var uniqueValueProposition = ""
+  var unfairAdvantage = ""
+  var customerSegments = ""
+  var earlyAdopters = ""
+  var keyMetrics = ""
+  var highLevelConcept = ""
+  var channels = ""
+  var costStructure = ""
+  var revenueStreams = ""
+}
+
+extension CanvasFields {
+  init(item: Item) {
+    title = item.title ?? ""
+    problem = item.problem ?? ""
+    existingAlternatives = item.existingAlternatives ?? ""
+    solution = item.solution ?? ""
+    uniqueValueProposition = item.uniqueValueProposition ?? ""
+    unfairAdvantage = item.unfairAdvantage ?? ""
+    customerSegments = item.customerSegments ?? ""
+    earlyAdopters = item.earlyAdopters ?? ""
+    keyMetrics = item.keyMetrics ?? ""
+    highLevelConcept = item.highLevelConcept ?? ""
+    channels = item.channels ?? ""
+    costStructure = item.costStructure ?? ""
+    revenueStreams = item.revenueStreams ?? ""
+  }
+
+  /// Copies these values into `item`, touching only the attributes that differ
+  /// (a missing value counts as empty), so an unchanged canvas leaves the
+  /// context without changes.
+  func apply(to item: Item) {
+    func set(_ keyPath: ReferenceWritableKeyPath<Item, String?>, _ value: String) {
+      if (item[keyPath: keyPath] ?? "") != value { item[keyPath: keyPath] = value }
+    }
+    set(\.title, title)
+    set(\.problem, problem)
+    set(\.existingAlternatives, existingAlternatives)
+    set(\.solution, solution)
+    set(\.uniqueValueProposition, uniqueValueProposition)
+    set(\.unfairAdvantage, unfairAdvantage)
+    set(\.customerSegments, customerSegments)
+    set(\.earlyAdopters, earlyAdopters)
+    set(\.keyMetrics, keyMetrics)
+    set(\.highLevelConcept, highLevelConcept)
+    set(\.channels, channels)
+    set(\.costStructure, costStructure)
+    set(\.revenueStreams, revenueStreams)
+  }
+}

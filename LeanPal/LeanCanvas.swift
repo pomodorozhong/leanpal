@@ -52,24 +52,16 @@ struct LeanCanvas: View {
   @Environment(\.dismiss) private var dismiss
   let item: Item
   
-  @State private var title: String = ""
-  @State private var problem: String = ""
-  @State private var existingAlternatives: String = ""
-  @State private var solution: String = ""
-  @State private var uniqueValueProposition: String = ""
-  @State private var unfairAdvantage: String = ""
-  @State private var customerSegments: String = ""
-  @State private var earlyAdopters: String = ""
-  @State private var keyMetrics: String = ""
-  @State private var highLevelConcept: String = ""
-  @State private var channels: String = ""
-  @State private var costStructure: String = ""
-  @State private var revenueStreams: String = ""
-
+  @State private var fields: CanvasFields
   @State private var forceUpdate = false
   @State private var showingExporter = false
   @State private var showingImporter = false
   @State private var document: CanvasDocument?
+
+  init(item: Item) {
+    self.item = item
+    _fields = State(initialValue: CanvasFields(item: item))
+  }
 
   let problemDescription = "List your top 1-3 problems."
   let existingAlternativesDescription = "List how these problems are solved today."
@@ -100,20 +92,20 @@ struct LeanCanvas: View {
         CanvasCardCombo(
           isActivate: isActive(order: 2),
           order: 2,
-          title1: "Problem", description1: problemDescription, text1: $problem,
+          title1: "Problem", description1: problemDescription, text1: $fields.problem,
           title2: "Existing Alternatives", description2: existingAlternativesDescription,
-          text2: $existingAlternatives
+          text2: $fields.existingAlternatives
         )
 
         VStack(spacing: 0) {
           CanvasCardCompact(
             isActivate: isActive(order: 4), order: 4, title: "Solution",
-            description: solutionDescription, text: $solution
+            description: solutionDescription, text: $fields.solution
           )
           .padding(.bottom)
           CanvasCardCompact(
             isActivate: isActive(order: 8), order: 8, title: "Key Metrics",
-            description: keyMetricsDescription, text: $keyMetrics
+            description: keyMetricsDescription, text: $fields.keyMetrics
           )
         }
 
@@ -121,20 +113,20 @@ struct LeanCanvas: View {
           isActivate: isActive(order: 3),
           order: 3,
           title1: "Unique Value Proposition", description1: uniqueValuePropositionDescription,
-          text1: $uniqueValueProposition,
+          text1: $fields.uniqueValueProposition,
           title2: "High Level Concept", description2: highLevelConceptDescription,
-          text2: $highLevelConcept
+          text2: $fields.highLevelConcept
         )
 
         VStack(spacing: 0) {
           CanvasCardCompact(
             isActivate: isActive(order: 9), order: 9, title: "Unfair Advantage",
-            description: unfairAdvantageDescription, text: $unfairAdvantage
+            description: unfairAdvantageDescription, text: $fields.unfairAdvantage
           )
           .padding(.bottom)
           CanvasCardCompact(
             isActivate: isActive(order: 5), order: 5, title: "Channels",
-            description: channelsDescription, text: $channels
+            description: channelsDescription, text: $fields.channels
           )
         }
 
@@ -142,9 +134,9 @@ struct LeanCanvas: View {
           isActivate: isActive(order: 1),
           order: 1,
           title1: "Customer Segments", description1: customerSegmentsDescription,
-          text1: $customerSegments,
+          text1: $fields.customerSegments,
           title2: "Early Adopters", description2: earlyAdoptersDescription,
-          text2: $earlyAdopters
+          text2: $fields.earlyAdopters
         )
       }
       .containerRelativeFrame(.vertical, count: 3, span: 2, spacing: 36.0)
@@ -153,12 +145,12 @@ struct LeanCanvas: View {
         CanvasCardCompact(
           isActivate: isActive(order: 7), order: 7, title: "Cost Structure",
           description: costStructureDescription,
-          text: $costStructure
+          text: $fields.costStructure
         )
         CanvasCardCompact(
           isActivate: isActive(order: 6), order: 6, title: "Revenue Streams",
           description: revenueStreamsDescription,
-          text: $revenueStreams
+          text: $fields.revenueStreams
         )
       }
       .containerRelativeFrame(
@@ -167,22 +159,6 @@ struct LeanCanvas: View {
     }
     .padding()
     .frame(minHeight: 550)
-    .onAppear {
-      // Load data from CoreData
-      title = item.title ?? "Untitled Canvas"
-      problem = item.problem ?? ""
-      existingAlternatives = item.existingAlternatives ?? ""
-      solution = item.solution ?? ""
-      uniqueValueProposition = item.uniqueValueProposition ?? ""
-      unfairAdvantage = item.unfairAdvantage ?? ""
-      customerSegments = item.customerSegments ?? ""
-      earlyAdopters = item.earlyAdopters ?? ""
-      keyMetrics = item.keyMetrics ?? ""
-      highLevelConcept = item.highLevelConcept ?? ""
-      channels = item.channels ?? ""
-      costStructure = item.costStructure ?? ""
-      revenueStreams = item.revenueStreams ?? ""
-    }
     .toolbar {
       Button(action: {
         showingImporter.toggle()
@@ -220,19 +196,7 @@ struct LeanCanvas: View {
         print(error.localizedDescription)
       }
     }
-    .onChange(of: title) { saveData() }
-    .onChange(of: problem) { saveData() }
-    .onChange(of: existingAlternatives) { saveData() }
-    .onChange(of: solution) { saveData() }
-    .onChange(of: uniqueValueProposition) { saveData() }
-    .onChange(of: unfairAdvantage) { saveData() }
-    .onChange(of: customerSegments) { saveData() }
-    .onChange(of: earlyAdopters) { saveData() }
-    .onChange(of: keyMetrics) { saveData() }
-    .onChange(of: highLevelConcept) { saveData() }
-    .onChange(of: channels) { saveData() }
-    .onChange(of: costStructure) { saveData() }
-    .onChange(of: revenueStreams) { saveData() }
+    .onChange(of: fields) { saveData() }
   }
   
   private func deleteItem() {
@@ -250,19 +214,8 @@ struct LeanCanvas: View {
   }
 
   private func saveData() {
-    item.title = title
-    item.problem = problem
-    item.existingAlternatives = existingAlternatives
-    item.solution = solution
-    item.uniqueValueProposition = uniqueValueProposition
-    item.unfairAdvantage = unfairAdvantage
-    item.customerSegments = customerSegments
-    item.earlyAdopters = earlyAdopters
-    item.keyMetrics = keyMetrics
-    item.highLevelConcept = highLevelConcept
-    item.channels = channels
-    item.costStructure = costStructure
-    item.revenueStreams = revenueStreams
+    fields.apply(to: item)
+    guard viewContext.hasChanges else { return }
 
     do {
       try viewContext.save()
@@ -276,23 +229,23 @@ struct LeanCanvas: View {
 extension LeanCanvas {
   func isActive(order: Int) -> Bool {
     var activate: Int
-    if customerSegments == "" || earlyAdopters == "" {
+    if fields.customerSegments == "" || fields.earlyAdopters == "" {
       activate = 1
-    } else if problem == "" || existingAlternatives == "" {
+    } else if fields.problem == "" || fields.existingAlternatives == "" {
       activate = 2
-    } else if uniqueValueProposition == "" || highLevelConcept == "" {
+    } else if fields.uniqueValueProposition == "" || fields.highLevelConcept == "" {
       activate = 3
-    } else if solution == "" {
+    } else if fields.solution == "" {
       activate = 4
-    } else if channels == "" {
+    } else if fields.channels == "" {
       activate = 5
-    } else if revenueStreams == "" {
+    } else if fields.revenueStreams == "" {
       activate = 6
-    } else if costStructure == "" {
+    } else if fields.costStructure == "" {
       activate = 7
-    } else if keyMetrics == "" {
+    } else if fields.keyMetrics == "" {
       activate = 8
-    } else if unfairAdvantage == "" {
+    } else if fields.unfairAdvantage == "" {
       activate = 9
     } else {
       activate = -1
@@ -303,18 +256,18 @@ extension LeanCanvas {
 
   func exportCanvas() {
     let canvasData = [
-      "Problem": problem,
-      "Existing Alternatives": existingAlternatives,
-      "Solution": solution,
-      "Unique Value Proposition": uniqueValueProposition,
-      "Unfair Advantage": unfairAdvantage,
-      "Customer Segments": customerSegments,
-      "Early Adopters": earlyAdopters,
-      "Key Metrics": keyMetrics,
-      "High Level Concept": highLevelConcept,
-      "Channels": channels,
-      "Cost Structure": costStructure,
-      "Revenue Streams": revenueStreams,
+      "Problem": fields.problem,
+      "Existing Alternatives": fields.existingAlternatives,
+      "Solution": fields.solution,
+      "Unique Value Proposition": fields.uniqueValueProposition,
+      "Unfair Advantage": fields.unfairAdvantage,
+      "Customer Segments": fields.customerSegments,
+      "Early Adopters": fields.earlyAdopters,
+      "Key Metrics": fields.keyMetrics,
+      "High Level Concept": fields.highLevelConcept,
+      "Channels": fields.channels,
+      "Cost Structure": fields.costStructure,
+      "Revenue Streams": fields.revenueStreams,
     ]
 
     let jsonData = try? JSONSerialization.data(withJSONObject: canvasData, options: [])
@@ -342,33 +295,33 @@ extension LeanCanvas {
       // First, try to decode as CanvasData
       if let canvasData = try? JSONDecoder().decode(CanvasData.self, from: data) {
         // If successful, update the state
-        problem = canvasData.problem
-        existingAlternatives = canvasData.existingAlternatives
-        solution = canvasData.solution
-        uniqueValueProposition = canvasData.uniqueValueProposition
-        unfairAdvantage = canvasData.unfairAdvantage
-        customerSegments = canvasData.customerSegments
-        earlyAdopters = canvasData.earlyAdopters
-        keyMetrics = canvasData.keyMetrics
-        highLevelConcept = canvasData.highLevelConcept
-        channels = canvasData.channels
-        costStructure = canvasData.costStructure
-        revenueStreams = canvasData.revenueStreams
+        fields.problem = canvasData.problem
+        fields.existingAlternatives = canvasData.existingAlternatives
+        fields.solution = canvasData.solution
+        fields.uniqueValueProposition = canvasData.uniqueValueProposition
+        fields.unfairAdvantage = canvasData.unfairAdvantage
+        fields.customerSegments = canvasData.customerSegments
+        fields.earlyAdopters = canvasData.earlyAdopters
+        fields.keyMetrics = canvasData.keyMetrics
+        fields.highLevelConcept = canvasData.highLevelConcept
+        fields.channels = canvasData.channels
+        fields.costStructure = canvasData.costStructure
+        fields.revenueStreams = canvasData.revenueStreams
       } else {
         // If CanvasData decoding fails, try decoding as Dictionary
         if let jsonDict = try? JSONDecoder().decode([String: String].self, from: data) {
-          problem = jsonDict["Problem"] ?? ""
-          existingAlternatives = jsonDict["Existing Alternatives"] ?? ""
-          solution = jsonDict["Solution"] ?? ""
-          uniqueValueProposition = jsonDict["Unique Value Proposition"] ?? ""
-          unfairAdvantage = jsonDict["Unfair Advantage"] ?? ""
-          customerSegments = jsonDict["Customer Segments"] ?? ""
-          earlyAdopters = jsonDict["Early Adopters"] ?? ""
-          keyMetrics = jsonDict["Key Metrics"] ?? ""
-          highLevelConcept = jsonDict["High Level Concept"] ?? ""
-          channels = jsonDict["Channels"] ?? ""
-          costStructure = jsonDict["Cost Structure"] ?? ""
-          revenueStreams = jsonDict["Revenue Streams"] ?? ""
+          fields.problem = jsonDict["Problem"] ?? ""
+          fields.existingAlternatives = jsonDict["Existing Alternatives"] ?? ""
+          fields.solution = jsonDict["Solution"] ?? ""
+          fields.uniqueValueProposition = jsonDict["Unique Value Proposition"] ?? ""
+          fields.unfairAdvantage = jsonDict["Unfair Advantage"] ?? ""
+          fields.customerSegments = jsonDict["Customer Segments"] ?? ""
+          fields.earlyAdopters = jsonDict["Early Adopters"] ?? ""
+          fields.keyMetrics = jsonDict["Key Metrics"] ?? ""
+          fields.highLevelConcept = jsonDict["High Level Concept"] ?? ""
+          fields.channels = jsonDict["Channels"] ?? ""
+          fields.costStructure = jsonDict["Cost Structure"] ?? ""
+          fields.revenueStreams = jsonDict["Revenue Streams"] ?? ""
         } else {
           print("Failed to decode JSON data")
           return

@@ -29,10 +29,15 @@ struct PersistenceController {
         return result
     }()
 
+    /// Loaded once and shared by every container, so that several containers
+    /// (the app's and the unit tests' in-memory ones) don't each register their
+    /// own `Item` entity description.
+    static let model = NSManagedObjectModel.mergedModel(from: [Bundle(for: Item.self)]) ?? NSManagedObjectModel()
+
     let container: NSPersistentContainer
 
     init(inMemory: Bool = false) {
-        container = NSPersistentContainer(name: "LeanPal")
+        container = NSPersistentContainer(name: "LeanPal", managedObjectModel: Self.model)
         if inMemory {
             container.persistentStoreDescriptions.first!.url = URL(fileURLWithPath: "/dev/null")
         }
