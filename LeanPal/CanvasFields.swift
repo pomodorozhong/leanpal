@@ -63,3 +63,14 @@ extension CanvasFields {
     set(\.revenueStreams, revenueStreams)
   }
 }
+
+extension Item {
+  /// Shown for a canvas whose title is empty.
+  static let untitledName = "Untitled Canvas"
+
+  /// The title to show in lists: the trimmed title, or `untitledName` when it is blank.
+  var displayTitle: String {
+    let trimmed = (title ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+    return trimmed.isEmpty ? Item.untitledName : trimmed
+  }
+}

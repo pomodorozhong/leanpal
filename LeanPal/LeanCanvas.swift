@@ -78,84 +78,24 @@ struct LeanCanvas: View {
   let revenueStreamsDescription = "List your sources of revenue."
 
   var body: some View {
-    VStack(spacing: 12) {
-//      TextEditor(text: $title)
-//        .font(.title)
-//        .frame(height: 40)  // Limit height to approximate single line
-//        .onChange(of: title) { saveData() }
-//        .scrollDisabled(true)  // Prevent scrolling
-//        .lineLimit(1)  // Limit to single line
-//        .padding(.horizontal)
-//        .padding(.top)  // Add top padding to maintain spacing
+    VStack(alignment: .leading, spacing: 12) {
+      TextField("Title", text: $fields.title, prompt: Text(Item.untitledName))
+        .font(.title)
+        .textFieldStyle(.plain)
+        .accessibilityLabel("Canvas title")
 
-      HStack(spacing: 12) {
-        CanvasCardCombo(
-          isActivate: isActive(order: 2),
-          order: 2,
-          title1: "Problem", description1: problemDescription, text1: $fields.problem,
-          title2: "Existing Alternatives", description2: existingAlternativesDescription,
-          text2: $fields.existingAlternatives
-        )
-
-        VStack(spacing: 0) {
-          CanvasCardCompact(
-            isActivate: isActive(order: 4), order: 4, title: "Solution",
-            description: solutionDescription, text: $fields.solution
-          )
-          .padding(.bottom)
-          CanvasCardCompact(
-            isActivate: isActive(order: 8), order: 8, title: "Key Metrics",
-            description: keyMetricsDescription, text: $fields.keyMetrics
-          )
+      // The cards share the height left under the title: two thirds for the
+      // top rows, one third for Cost Structure and Revenue Streams.
+      GeometryReader { geometry in
+        let rowSpacing: CGFloat = 12
+        let available = max(geometry.size.height - rowSpacing, 0)
+        VStack(spacing: rowSpacing) {
+          topRows
+            .frame(height: available * 2 / 3)
+          bottomRow
+            .frame(height: available / 3)
         }
-
-        CanvasCardCombo(
-          isActivate: isActive(order: 3),
-          order: 3,
-          title1: "Unique Value Proposition", description1: uniqueValuePropositionDescription,
-          text1: $fields.uniqueValueProposition,
-          title2: "High Level Concept", description2: highLevelConceptDescription,
-          text2: $fields.highLevelConcept
-        )
-
-        VStack(spacing: 0) {
-          CanvasCardCompact(
-            isActivate: isActive(order: 9), order: 9, title: "Unfair Advantage",
-            description: unfairAdvantageDescription, text: $fields.unfairAdvantage
-          )
-          .padding(.bottom)
-          CanvasCardCompact(
-            isActivate: isActive(order: 5), order: 5, title: "Channels",
-            description: channelsDescription, text: $fields.channels
-          )
-        }
-
-        CanvasCardCombo(
-          isActivate: isActive(order: 1),
-          order: 1,
-          title1: "Customer Segments", description1: customerSegmentsDescription,
-          text1: $fields.customerSegments,
-          title2: "Early Adopters", description2: earlyAdoptersDescription,
-          text2: $fields.earlyAdopters
-        )
       }
-      .containerRelativeFrame(.vertical, count: 3, span: 2, spacing: 36.0)
-
-      HStack(spacing: 12) {
-        CanvasCardCompact(
-          isActivate: isActive(order: 7), order: 7, title: "Cost Structure",
-          description: costStructureDescription,
-          text: $fields.costStructure
-        )
-        CanvasCardCompact(
-          isActivate: isActive(order: 6), order: 6, title: "Revenue Streams",
-          description: revenueStreamsDescription,
-          text: $fields.revenueStreams
-        )
-      }
-      .containerRelativeFrame(
-        .vertical, count: 3, span: 1, spacing: 36.0
-      )
     }
     .padding()
     .frame(minHeight: 550)
@@ -199,6 +139,75 @@ struct LeanCanvas: View {
     .onChange(of: fields) { saveData() }
   }
   
+  private var topRows: some View {
+    HStack(spacing: 12) {
+      CanvasCardCombo(
+        isActivate: isActive(order: 2),
+        order: 2,
+        title1: "Problem", description1: problemDescription, text1: $fields.problem,
+        title2: "Existing Alternatives", description2: existingAlternativesDescription,
+        text2: $fields.existingAlternatives
+      )
+
+      VStack(spacing: 0) {
+        CanvasCardCompact(
+          isActivate: isActive(order: 4), order: 4, title: "Solution",
+          description: solutionDescription, text: $fields.solution
+        )
+        .padding(.bottom)
+        CanvasCardCompact(
+          isActivate: isActive(order: 8), order: 8, title: "Key Metrics",
+          description: keyMetricsDescription, text: $fields.keyMetrics
+        )
+      }
+
+      CanvasCardCombo(
+        isActivate: isActive(order: 3),
+        order: 3,
+        title1: "Unique Value Proposition", description1: uniqueValuePropositionDescription,
+        text1: $fields.uniqueValueProposition,
+        title2: "High Level Concept", description2: highLevelConceptDescription,
+        text2: $fields.highLevelConcept
+      )
+
+      VStack(spacing: 0) {
+        CanvasCardCompact(
+          isActivate: isActive(order: 9), order: 9, title: "Unfair Advantage",
+          description: unfairAdvantageDescription, text: $fields.unfairAdvantage
+        )
+        .padding(.bottom)
+        CanvasCardCompact(
+          isActivate: isActive(order: 5), order: 5, title: "Channels",
+          description: channelsDescription, text: $fields.channels
+        )
+      }
+
+      CanvasCardCombo(
+        isActivate: isActive(order: 1),
+        order: 1,
+        title1: "Customer Segments", description1: customerSegmentsDescription,
+        text1: $fields.customerSegments,
+        title2: "Early Adopters", description2: earlyAdoptersDescription,
+        text2: $fields.earlyAdopters
+      )
+    }
+  }
+
+  private var bottomRow: some View {
+    HStack(spacing: 12) {
+      CanvasCardCompact(
+        isActivate: isActive(order: 7), order: 7, title: "Cost Structure",
+        description: costStructureDescription,
+        text: $fields.costStructure
+      )
+      CanvasCardCompact(
+        isActivate: isActive(order: 6), order: 6, title: "Revenue Streams",
+        description: revenueStreamsDescription,
+        text: $fields.revenueStreams
+      )
+    }
+  }
+
   private func deleteItem() {
     withAnimation {
       viewContext.delete(item)

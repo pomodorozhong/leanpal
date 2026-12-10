@@ -58,3 +58,38 @@ struct CanvasFieldsTests {
     #expect(!context.hasChanges)
   }
 }
+
+@MainActor
+struct CanvasTitleTests {
+  @Test func renamingThroughFieldsIsSavedAndShownInTheList() throws {
+    let context = makeInMemoryContext()
+    let item = Item(context: context)
+    item.title = "New Canvas"
+    try context.save()
+
+    var fields = CanvasFields(item: item)
+    fields.title = "Coffee cart"
+    fields.apply(to: item)
+    try context.save()
+
+    let request = Item.fetchRequest()
+    let saved = try #require(try context.fetch(request).first)
+    #expect(saved.title == "Coffee cart")
+    #expect(saved.displayTitle == "Coffee cart")
+  }
+
+  @Test(arguments: [nil, "", "   ", "\n"])
+  func blankTitlesShowAsUntitled(title: String?) {
+    let context = makeInMemoryContext()
+    let item = Item(context: context)
+    item.title = title
+    #expect(item.displayTitle == Item.untitledName)
+  }
+
+  @Test func displayTitleTrimsSurroundingWhitespace() {
+    let context = makeInMemoryContext()
+    let item = Item(context: context)
+    item.title = "  Coffee cart \n"
+    #expect(item.displayTitle == "Coffee cart")
+  }
+}

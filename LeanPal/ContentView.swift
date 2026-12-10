@@ -23,13 +23,7 @@ struct ContentView: View {
       List(selection: $selectedItem) {
         ForEach(items) { item in
           NavigationLink(value: item) {
-            VStack(alignment: .leading) {
-              Text(item.title ?? "Untitled Canvas")
-                .font(.headline)
-              Text(item.timestamp!, formatter: itemFormatter)
-                .font(.caption)
-                .foregroundColor(.secondary)
-            }
+            CanvasRow(item: item)
           }
         }
         .onDelete(perform: deleteItems)
@@ -94,6 +88,21 @@ struct ContentView: View {
         let nsError = error as NSError
         fatalError("Unresolved error \(nsError), \(nsError.userInfo)")
       }
+    }
+  }
+}
+
+/// One sidebar row. It observes its `Item`, so a rename in the canvas shows up here as you type.
+private struct CanvasRow: View {
+  @ObservedObject var item: Item
+
+  var body: some View {
+    VStack(alignment: .leading) {
+      Text(item.displayTitle)
+        .font(.headline)
+      Text(item.timestamp!, formatter: itemFormatter)
+        .font(.caption)
+        .foregroundColor(.secondary)
     }
   }
 }
