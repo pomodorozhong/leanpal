@@ -25,8 +25,14 @@ struct ContentView: View {
           NavigationLink(value: item) {
             CanvasRow(item: item)
           }
+          .contextMenu {
+            Button("Delete", role: .destructive) { deleteCanvases([item]) }
+          }
         }
         .onDelete(perform: deleteItems)
+      }
+      .onDeleteCommand {
+        if let selectedItem { deleteCanvases([selectedItem]) }
       }
       .toolbar {
         ToolbarItem {
