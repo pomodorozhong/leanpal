@@ -229,30 +229,7 @@ struct LeanCanvas: View {
 
 extension LeanCanvas {
   func isActive(order: Int) -> Bool {
-    var activate: Int
-    if fields.customerSegments == "" || fields.earlyAdopters == "" {
-      activate = 1
-    } else if fields.problem == "" || fields.existingAlternatives == "" {
-      activate = 2
-    } else if fields.uniqueValueProposition == "" || fields.highLevelConcept == "" {
-      activate = 3
-    } else if fields.solution == "" {
-      activate = 4
-    } else if fields.channels == "" {
-      activate = 5
-    } else if fields.revenueStreams == "" {
-      activate = 6
-    } else if fields.costStructure == "" {
-      activate = 7
-    } else if fields.keyMetrics == "" {
-      activate = 8
-    } else if fields.unfairAdvantage == "" {
-      activate = 9
-    } else {
-      activate = -1
-    }
-
-    return activate == order
+    fields.activeStep == order
   }
 
   func exportCanvas() {

@@ -70,6 +70,31 @@ extension CanvasFields {
   }
 }
 
+extension CanvasFields {
+  /// The step of the guided workflow to highlight: the first section, in workflow
+  /// order, that is still empty, or nil when every section is filled. A section
+  /// holding only spaces or new lines counts as empty.
+  ///
+  /// Steps: 1 Customer Segments and Early Adopters, 2 Problem and Existing
+  /// Alternatives, 3 Unique Value Proposition and High Level Concept, 4 Solution,
+  /// 5 Channels, 6 Revenue Streams, 7 Cost Structure, 8 Key Metrics, 9 Unfair Advantage.
+  var activeStep: Int? {
+    let steps: [[String]] = [
+      [customerSegments, earlyAdopters],
+      [problem, existingAlternatives],
+      [uniqueValueProposition, highLevelConcept],
+      [solution],
+      [channels],
+      [revenueStreams],
+      [costStructure],
+      [keyMetrics],
+      [unfairAdvantage],
+    ]
+    let isBlank = { (text: String) in text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+    return steps.firstIndex { $0.contains(where: isBlank) }.map { $0 + 1 }
+  }
+}
+
 extension Item {
   /// Shown for a canvas whose title is empty.
   static let untitledName = "Untitled Canvas"

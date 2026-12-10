@@ -93,3 +93,47 @@ struct CanvasTitleTests {
     #expect(item.displayTitle == "Coffee cart")
   }
 }
+
+struct GuidedWorkflowTests {
+  /// Every section filled, so tests can blank out the ones they need.
+  private var complete: CanvasFields {
+    var fields = CanvasFields()
+    for section in CanvasJSON.sections { fields[keyPath: section.keyPath] = "x" }
+    return fields
+  }
+
+  @Test func anEmptyCanvasStartsAtCustomerSegments() {
+    #expect(CanvasFields().activeStep == 1)
+  }
+
+  @Test func aCompleteCanvasHighlightsNothing() {
+    #expect(complete.activeStep == nil)
+  }
+
+  @Test(arguments: [
+    (\CanvasFields.customerSegments, 1), (\.earlyAdopters, 1),
+    (\.problem, 2), (\.existingAlternatives, 2),
+    (\.uniqueValueProposition, 3), (\.highLevelConcept, 3),
+    (\.solution, 4), (\.channels, 5), (\.revenueStreams, 6),
+    (\.costStructure, 7), (\.keyMetrics, 8), (\.unfairAdvantage, 9),
+  ] as [(WritableKeyPath<CanvasFields, String>, Int)])
+  func theFirstEmptySectionIsHighlighted(section: WritableKeyPath<CanvasFields, String>, step: Int) {
+    var fields = complete
+    fields[keyPath: section] = ""
+    #expect(fields.activeStep == step)
+  }
+
+  @Test(arguments: [" ", "\n", " \t\n "])
+  func whitespaceOnlySectionsCountAsEmpty(blank: String) {
+    var fields = complete
+    fields.solution = blank
+    #expect(fields.activeStep == 4)
+  }
+
+  @Test func earlierStepsWinOverLaterOnes() {
+    var fields = complete
+    fields.unfairAdvantage = ""
+    fields.problem = ""
+    #expect(fields.activeStep == 2)
+  }
+}
