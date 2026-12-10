@@ -8,42 +8,25 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
-struct CanvasData: Codable {
-  var problem: String
-  var existingAlternatives: String
-  var solution: String
-  var uniqueValueProposition: String
-  var unfairAdvantage: String
-  var customerSegments: String
-  var earlyAdopters: String
-  var keyMetrics: String
-  var highLevelConcept: String
-  var channels: String
-  var costStructure: String
-  var revenueStreams: String
-}
-
+/// The exported JSON file, handed to `fileExporter`.
 struct CanvasDocument: FileDocument {
   static var readableContentTypes: [UTType] { [.json] }
 
-  var text: String
+  var data: Data
 
-  init(text: String) {
-    self.text = text
+  init(data: Data) {
+    self.data = data
   }
 
   init(configuration: ReadConfiguration) throws {
-    guard let data = configuration.file.regularFileContents,
-          let string = String(data: data, encoding: .utf8)
-    else {
+    guard let data = configuration.file.regularFileContents else {
       throw CocoaError(.fileReadCorruptFile)
     }
-    text = string
+    self.data = data
   }
 
   func fileWrapper(configuration _: WriteConfiguration) throws -> FileWrapper {
-    let data = text.data(using: .utf8)!
-    return FileWrapper(regularFileWithContents: data)
+    FileWrapper(regularFileWithContents: data)
   }
 }
 
@@ -54,10 +37,12 @@ struct LeanCanvas: View {
   let onDelete: () -> Void
   
   @State private var fields: CanvasFields
-  @State private var forceUpdate = false
   @State private var showingExporter = false
   @State private var showingImporter = false
   @State private var document: CanvasDocument?
+  /// A file read by Import that would replace sections with content, waiting for confirmation.
+  @State private var pendingImport: CanvasJSON.ImportedCanvas?
+  @State private var errorAlert: ErrorAlert?
 
   init(item: Item, onDelete: @escaping () -> Void = {}) {
     self.item = item
@@ -120,24 +105,37 @@ struct LeanCanvas: View {
         Text("Delete")
       }
     }
-    .fileExporter(isPresented: $showingExporter, document: document, contentType: .json) {
-      result in
-      switch result {
-      case let .success(url):
-        print("Saved to \(url)")
-      case let .failure(error):
-        print(error.localizedDescription)
+    .fileExporter(
+      isPresented: $showingExporter, document: document, contentType: .json,
+      defaultFilename: CanvasJSON.suggestedFileName(forTitle: fields.title)
+    ) { result in
+      if case let .failure(error) = result, !error.isUserCancellation {
+        errorAlert = ErrorAlert(title: "Couldn't export the canvas", error: error)
       }
     }
-    .fileImporter(isPresented: $showingImporter, allowedContentTypes: [.json]) {
-      result in
+    .fileImporter(isPresented: $showingImporter, allowedContentTypes: [.json]) { result in
       switch result {
       case let .success(url):
         importCanvas(url: url)
       case let .failure(error):
-        print(error.localizedDescription)
+        if !error.isUserCancellation {
+          errorAlert = ErrorAlert(title: "Couldn't import the file", error: error)
+        }
       }
     }
+    .confirmationDialog(
+      "Replace this canvas with the imported file?",
+      isPresented: Binding(
+        get: { pendingImport != nil },
+        set: { if !$0 { pendingImport = nil } }),
+      presenting: pendingImport
+    ) { imported in
+      Button("Replace", role: .destructive) { fields = imported.applied(to: fields) }
+      Button("Cancel", role: .cancel) {}
+    } message: { _ in
+      Text("Every section is replaced by the file's contents, and sections the file leaves out are cleared.")
+    }
+    .errorAlert($errorAlert)
     .onChange(of: fields) { saveData() }
   }
   
@@ -251,83 +249,34 @@ extension LeanCanvas {
   }
 
   func exportCanvas() {
-    let canvasData = [
-      "Problem": fields.problem,
-      "Existing Alternatives": fields.existingAlternatives,
-      "Solution": fields.solution,
-      "Unique Value Proposition": fields.uniqueValueProposition,
-      "Unfair Advantage": fields.unfairAdvantage,
-      "Customer Segments": fields.customerSegments,
-      "Early Adopters": fields.earlyAdopters,
-      "Key Metrics": fields.keyMetrics,
-      "High Level Concept": fields.highLevelConcept,
-      "Channels": fields.channels,
-      "Cost Structure": fields.costStructure,
-      "Revenue Streams": fields.revenueStreams,
-    ]
-
-    let jsonData = try? JSONSerialization.data(withJSONObject: canvasData, options: [])
-    guard let jsonData = jsonData else {
-      print("Failed to serialize canvas data to JSON.")
-      return
+    do {
+      document = CanvasDocument(data: try CanvasJSON.export(fields))
+      showingExporter = true
+    } catch {
+      errorAlert = ErrorAlert(title: "Couldn't export the canvas", error: error)
     }
-
-    let jsonString = String(data: jsonData, encoding: .utf8)
-    document = CanvasDocument(text: jsonString ?? "")
-
-    showingExporter = true
   }
 
   func importCanvas(url: URL) {
-    if url.startAccessingSecurityScopedResource() {
-      guard let data = try? Data(contentsOf: url) else {
-        print("Failed to read Data from file")
-        print("URL: \(url)")
+    let isScoped = url.startAccessingSecurityScopedResource()
+    defer { if isScoped { url.stopAccessingSecurityScopedResource() } }
 
-        url.stopAccessingSecurityScopedResource()
-        return
-      }
-
-      // First, try to decode as CanvasData
-      if let canvasData = try? JSONDecoder().decode(CanvasData.self, from: data) {
-        // If successful, update the state
-        fields.problem = canvasData.problem
-        fields.existingAlternatives = canvasData.existingAlternatives
-        fields.solution = canvasData.solution
-        fields.uniqueValueProposition = canvasData.uniqueValueProposition
-        fields.unfairAdvantage = canvasData.unfairAdvantage
-        fields.customerSegments = canvasData.customerSegments
-        fields.earlyAdopters = canvasData.earlyAdopters
-        fields.keyMetrics = canvasData.keyMetrics
-        fields.highLevelConcept = canvasData.highLevelConcept
-        fields.channels = canvasData.channels
-        fields.costStructure = canvasData.costStructure
-        fields.revenueStreams = canvasData.revenueStreams
+    do {
+      let imported = try CanvasJSON.decode(try Data(contentsOf: url))
+      if imported.overwritesContent(of: fields) {
+        pendingImport = imported
       } else {
-        // If CanvasData decoding fails, try decoding as Dictionary
-        if let jsonDict = try? JSONDecoder().decode([String: String].self, from: data) {
-          fields.problem = jsonDict["Problem"] ?? ""
-          fields.existingAlternatives = jsonDict["Existing Alternatives"] ?? ""
-          fields.solution = jsonDict["Solution"] ?? ""
-          fields.uniqueValueProposition = jsonDict["Unique Value Proposition"] ?? ""
-          fields.unfairAdvantage = jsonDict["Unfair Advantage"] ?? ""
-          fields.customerSegments = jsonDict["Customer Segments"] ?? ""
-          fields.earlyAdopters = jsonDict["Early Adopters"] ?? ""
-          fields.keyMetrics = jsonDict["Key Metrics"] ?? ""
-          fields.highLevelConcept = jsonDict["High Level Concept"] ?? ""
-          fields.channels = jsonDict["Channels"] ?? ""
-          fields.costStructure = jsonDict["Cost Structure"] ?? ""
-          fields.revenueStreams = jsonDict["Revenue Streams"] ?? ""
-        } else {
-          print("Failed to decode JSON data")
-          return
-        }
+        fields = imported.applied(to: fields)
       }
-
-      forceUpdate.toggle()
-      saveData()
+    } catch {
+      errorAlert = ErrorAlert(title: "Couldn't import \(url.lastPathComponent)", error: error)
     }
-    url.stopAccessingSecurityScopedResource()
+  }
+}
+
+private extension Error {
+  var isUserCancellation: Bool {
+    (self as? CocoaError)?.code == .userCancelled
   }
 }
 
