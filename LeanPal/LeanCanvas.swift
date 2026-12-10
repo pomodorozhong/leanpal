@@ -62,7 +62,7 @@ struct LeanCanvas: View {
   let customerSegmentsDescription = "List your target customers and users."
   let earlyAdoptersDescription = "List the characteristics of your ideal customers."
   let keyMetricsDescription = "List the key numbers that tell you how your business is doing."
-  let highLevelConceptDescription = "List your X for Y analagy (e.g. YouTube = Flickr for videos)"
+  let highLevelConceptDescription = "List your X for Y analogy (e.g. YouTube = Flickr for videos)"
   let channelsDescription = "List your path to customer (inbound or outbound)."
   let costStructureDescription = "List your fixed and variable costs."
   let revenueStreamsDescription = "List your sources of revenue."
