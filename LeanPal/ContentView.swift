@@ -16,13 +16,13 @@ struct ContentView: View {
     animation: .default)
   private var items: FetchedResults<Item>
 
+  @State private var selectedItem: Item?
+
   var body: some View {
     NavigationSplitView {
-      List {
+      List(selection: $selectedItem) {
         ForEach(items) { item in
-          NavigationLink {
-            LeanCanvas(item: item)
-          } label: {
+          NavigationLink(value: item) {
             VStack(alignment: .leading) {
               Text(item.title ?? "Untitled Canvas")
                 .font(.headline)
@@ -43,7 +43,12 @@ struct ContentView: View {
 
       }
     } detail: {
-      Text("Select an item")
+      if let selectedItem = selectedItem {
+        LeanCanvas(item: selectedItem)
+          .id(selectedItem.objectID)
+      } else {
+        Text("Select an item")
+      }
     }
   }
 

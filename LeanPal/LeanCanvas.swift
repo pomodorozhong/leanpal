@@ -95,7 +95,7 @@ struct LeanCanvas: View {
 //        .lineLimit(1)  // Limit to single line
 //        .padding(.horizontal)
 //        .padding(.top)  // Add top padding to maintain spacing
-      
+
       HStack(spacing: 12) {
         CanvasCardCombo(
           isActivate: isActive(order: 2),
@@ -220,6 +220,19 @@ struct LeanCanvas: View {
         print(error.localizedDescription)
       }
     }
+    .onChange(of: title) { saveData() }
+    .onChange(of: problem) { saveData() }
+    .onChange(of: existingAlternatives) { saveData() }
+    .onChange(of: solution) { saveData() }
+    .onChange(of: uniqueValueProposition) { saveData() }
+    .onChange(of: unfairAdvantage) { saveData() }
+    .onChange(of: customerSegments) { saveData() }
+    .onChange(of: earlyAdopters) { saveData() }
+    .onChange(of: keyMetrics) { saveData() }
+    .onChange(of: highLevelConcept) { saveData() }
+    .onChange(of: channels) { saveData() }
+    .onChange(of: costStructure) { saveData() }
+    .onChange(of: revenueStreams) { saveData() }
   }
   
   private func deleteItem() {
@@ -363,6 +376,7 @@ extension LeanCanvas {
       }
 
       forceUpdate.toggle()
+      saveData()
     }
     url.stopAccessingSecurityScopedResource()
   }
