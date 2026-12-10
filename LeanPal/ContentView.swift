@@ -38,7 +38,7 @@ struct ContentView: View {
       }
     } detail: {
       if let selectedItem = selectedItem {
-        LeanCanvas(item: selectedItem)
+        LeanCanvas(item: selectedItem, onDelete: { deleteCanvases([selectedItem]) })
           .id(selectedItem.objectID)
       } else {
         Text("Select an item")
@@ -77,16 +77,24 @@ struct ContentView: View {
   }
 
   private func deleteItems(offsets: IndexSet) {
+    deleteCanvases(offsets.map { items[$0] })
+  }
+
+  /// Moves the selection off the canvases first, so no canvas view is left
+  /// showing (and saving to) a deleted object, then deletes them.
+  private func deleteCanvases(_ canvases: [Item]) {
     withAnimation {
-      offsets.map { items[$0] }.forEach(viewContext.delete)
+      let previousSelection = selectedItem
+      selectedItem = CanvasStore.selection(
+        afterDeleting: canvases, from: Array(items), current: selectedItem)
 
       do {
-        try viewContext.save()
+        try CanvasStore.delete(canvases, in: viewContext)
       } catch {
-        // Replace this implementation with code to handle the error appropriately.
-        // fatalError() causes the application to generate a crash log and terminate. You should not use this function in a shipping application, although it may be useful during development.
+        // The deletion was rolled back, so the canvases are still there.
+        selectedItem = previousSelection
         let nsError = error as NSError
-        fatalError("Unresolved error \(nsError), \(nsError.userInfo)")
+        print("Unresolved error \(nsError), \(nsError.userInfo)")
       }
     }
   }

@@ -44,7 +44,12 @@ extension CanvasFields {
   /// Copies these values into `item`, touching only the attributes that differ
   /// (a missing value counts as empty), so an unchanged canvas leaves the
   /// context without changes.
-  func apply(to item: Item) {
+  ///
+  /// Does nothing and returns `false` when `item` has been deleted, so a late
+  /// edit can never write to a deleted canvas.
+  @discardableResult
+  func apply(to item: Item) -> Bool {
+    guard !item.isDeleted, item.managedObjectContext != nil else { return false }
     func set(_ keyPath: ReferenceWritableKeyPath<Item, String?>, _ value: String) {
       if (item[keyPath: keyPath] ?? "") != value { item[keyPath: keyPath] = value }
     }
@@ -61,6 +66,7 @@ extension CanvasFields {
     set(\.channels, channels)
     set(\.costStructure, costStructure)
     set(\.revenueStreams, revenueStreams)
+    return true
   }
 }
 

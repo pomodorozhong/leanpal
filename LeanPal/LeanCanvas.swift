@@ -49,8 +49,9 @@ struct CanvasDocument: FileDocument {
 
 struct LeanCanvas: View {
   @Environment(\.managedObjectContext) private var viewContext
-  @Environment(\.dismiss) private var dismiss
   let item: Item
+  /// Deletes this canvas. The parent owns the selection, so it does the deleting.
+  let onDelete: () -> Void
   
   @State private var fields: CanvasFields
   @State private var forceUpdate = false
@@ -58,8 +59,9 @@ struct LeanCanvas: View {
   @State private var showingImporter = false
   @State private var document: CanvasDocument?
 
-  init(item: Item) {
+  init(item: Item, onDelete: @escaping () -> Void = {}) {
     self.item = item
+    self.onDelete = onDelete
     _fields = State(initialValue: CanvasFields(item: item))
   }
 
@@ -113,7 +115,7 @@ struct LeanCanvas: View {
         Text("Export")
       }
       
-      Button(role: .destructive, action: deleteItem) {
+      Button(role: .destructive, action: onDelete) {
         Image(systemName: "trash")
         Text("Delete")
       }
@@ -208,23 +210,8 @@ struct LeanCanvas: View {
     }
   }
 
-  private func deleteItem() {
-    withAnimation {
-      viewContext.delete(item)
-      
-      do {
-        try viewContext.save()
-        dismiss()
-      } catch {
-        let nsError = error as NSError
-        print("Unresolved error \(nsError), \(nsError.userInfo)")
-      }
-    }
-  }
-
   private func saveData() {
-    fields.apply(to: item)
-    guard viewContext.hasChanges else { return }
+    guard fields.apply(to: item), viewContext.hasChanges else { return }
 
     do {
       try viewContext.save()
